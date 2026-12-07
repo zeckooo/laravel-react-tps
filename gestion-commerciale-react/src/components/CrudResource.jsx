@@ -2,78 +2,94 @@ import { useEffect, useState } from 'react'
 
 const headers = { 'Content-Type': 'application/json', Accept: 'application/json' }
 
+const vide = (champs) => Object.fromEntries(champs.map((c) => [c.name, '']))
+
 async function lireErreur(res) {
   const err = await res.json().catch(() => ({}))
   return err.message ?? `Erreur (${res.status})`
 }
 
-function FournisseursCrud() {
+function CrudResource({ endpoint, champs }) {
   const [lignes, setLignes] = useState([])
-  const [nom, setNom] = useState('')
-  const [ville, setVille] = useState('')
-  const [message, setMessage] = useState('')
+  const [valeurs, setValeurs] = useState(() => vide(champs))
   const [editingId, setEditingId] = useState(null)
+  const [message, setMessage] = useState('')
 
   async function charger() {
-    const res = await fetch('/api/fournisseurs', { headers })
+    const res = await fetch(endpoint, { headers })
     if (res.ok) setLignes(await res.json())
     else setMessage(`Erreur de chargement (${res.status})`)
   }
 
   useEffect(() => {
     charger()
-  }, [])
+  }, [endpoint])
 
   function preparer(row) {
     setEditingId(row.id)
-    setNom(row.nom)
-    setVille(row.ville)
+    setValeurs(Object.fromEntries(champs.map((c) => [c.name, row[c.name] ?? ''])))
+  }
+
+  function annuler() {
+    setEditingId(null)
+    setValeurs(vide(champs))
   }
 
   async function enregistrer(e) {
     e.preventDefault()
-    const url = editingId ? `/api/fournisseurs/${editingId}` : '/api/fournisseurs'
-    const res = await fetch(url, {
+    const res = await fetch(editingId ? `${endpoint}/${editingId}` : endpoint, {
       method: editingId ? 'PUT' : 'POST',
       headers,
-      body: JSON.stringify({ nom, ville }),
+      body: JSON.stringify(valeurs),
     })
     if (!res.ok) {
       setMessage(await lireErreur(res))
       return
     }
-    setNom('')
-    setVille('')
-    setEditingId(null)
+    annuler()
     await charger()
     setMessage('Enregistrement réussi')
   }
 
   async function supprimer(id) {
     if (!window.confirm('Confirmer la suppression ?')) return
-    const res = await fetch(`/api/fournisseurs/${id}`, { method: 'DELETE', headers })
+    const res = await fetch(`${endpoint}/${id}`, { method: 'DELETE', headers })
     if (!res.ok) {
       setMessage(await lireErreur(res))
       return
     }
     await charger()
-    setMessage('Fournisseur supprimé')
+    setMessage('Enregistrement supprimé')
   }
 
   return (
     <>
       <form onSubmit={enregistrer}>
-        <input placeholder="Nom" value={nom} onChange={(e) => setNom(e.target.value)} required />
-        <input placeholder="Ville" value={ville} onChange={(e) => setVille(e.target.value)} required />
+        {champs.map((c) => (
+          <input
+            key={c.name}
+            type={c.type ?? 'text'}
+            step={c.type === 'number' ? 'any' : undefined}
+            placeholder={c.label}
+            aria-label={c.label}
+            value={valeurs[c.name]}
+            onChange={(e) => setValeurs({ ...valeurs, [c.name]: e.target.value })}
+            required={!c.optionnel}
+          />
+        ))}
         <button type="submit">{editingId ? 'Modifier' : 'Ajouter'}</button>
+        {editingId && (
+          <button type="button" onClick={annuler}>Annuler</button>
+        )}
       </form>
-      {message && <p>{message}</p>}
+      {message && <p role="status">{message}</p>}
       <table>
         <thead>
           <tr>
             <th>ID</th>
-            <th>Nom</th>
-            <th>Ville</th>
+            {champs.map((c) => (
+              <th key={c.name}>{c.label}</th>
+            ))}
             <th>Actions</th>
           </tr>
         </thead>
@@ -81,8 +97,9 @@ function FournisseursCrud() {
           {lignes.map((row) => (
             <tr key={row.id}>
               <td>{row.id}</td>
-              <td>{row.nom}</td>
-              <td>{row.ville}</td>
+              {champs.map((c) => (
+                <td key={c.name}>{row[c.name]}</td>
+              ))}
               <td>
                 <button type="button" onClick={() => preparer(row)}>Modifier</button>{' '}
                 <button type="button" onClick={() => supprimer(row.id)}>Supprimer</button>
@@ -95,4 +112,4 @@ function FournisseursCrud() {
   )
 }
 
-export default FournisseursCrud
+export default CrudResource

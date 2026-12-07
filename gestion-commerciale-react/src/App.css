@@ -55,6 +55,7 @@ th {
 }
 
 form {
+  flex-wrap: wrap;
   display: flex;
   gap: 8px;
   margin-bottom: 12px;
