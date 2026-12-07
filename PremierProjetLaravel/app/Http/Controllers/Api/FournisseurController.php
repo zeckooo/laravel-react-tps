@@ -22,4 +22,21 @@ class FournisseurController extends Controller
 
         return response()->json(Fournisseur::create($data), 201);
     }
+
+    public function update(Request $request, Fournisseur $fournisseur)
+    {
+        $data = $request->validate([
+            'nom' => 'required|string|max:255',
+            'ville' => 'required|string|max:255',
+        ]);
+
+        $fournisseur->update($data);
+        return response()->json($fournisseur);
+    }
+
+    public function destroy(Fournisseur $fournisseur)
+    {
+        $fournisseur->delete();
+        return response()->noContent();
+    }
 }

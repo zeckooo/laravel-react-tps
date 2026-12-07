@@ -1,19 +1,18 @@
 import { useEffect, useState } from 'react'
-import DataTable from './DataTable'
-
-const colonnes = [
-  { key: 'id', label: 'ID' },
-  { key: 'nom', label: 'Nom' },
-  { key: 'ville', label: 'Ville' },
-]
 
 const headers = { 'Content-Type': 'application/json', Accept: 'application/json' }
+
+async function lireErreur(res) {
+  const err = await res.json().catch(() => ({}))
+  return err.message ?? `Erreur (${res.status})`
+}
 
 function FournisseursCrud() {
   const [lignes, setLignes] = useState([])
   const [nom, setNom] = useState('')
   const [ville, setVille] = useState('')
   const [message, setMessage] = useState('')
+  const [editingId, setEditingId] = useState(null)
 
   async function charger() {
     const res = await fetch('/api/fournisseurs', { headers })
@@ -25,33 +24,73 @@ function FournisseursCrud() {
     charger()
   }, [])
 
-  async function ajouter(e) {
+  function preparer(row) {
+    setEditingId(row.id)
+    setNom(row.nom)
+    setVille(row.ville)
+  }
+
+  async function enregistrer(e) {
     e.preventDefault()
-    const res = await fetch('/api/fournisseurs', {
-      method: 'POST',
+    const url = editingId ? `/api/fournisseurs/${editingId}` : '/api/fournisseurs'
+    const res = await fetch(url, {
+      method: editingId ? 'PUT' : 'POST',
       headers,
       body: JSON.stringify({ nom, ville }),
     })
     if (!res.ok) {
-      const err = await res.json().catch(() => ({}))
-      setMessage(err.message ?? `Erreur (${res.status})`)
+      setMessage(await lireErreur(res))
       return
     }
     setNom('')
     setVille('')
+    setEditingId(null)
     await charger()
-    setMessage('Fournisseur ajouté')
+    setMessage('Enregistrement réussi')
+  }
+
+  async function supprimer(id) {
+    if (!window.confirm('Confirmer la suppression ?')) return
+    const res = await fetch(`/api/fournisseurs/${id}`, { method: 'DELETE', headers })
+    if (!res.ok) {
+      setMessage(await lireErreur(res))
+      return
+    }
+    await charger()
+    setMessage('Fournisseur supprimé')
   }
 
   return (
     <>
-      <form onSubmit={ajouter}>
+      <form onSubmit={enregistrer}>
         <input placeholder="Nom" value={nom} onChange={(e) => setNom(e.target.value)} required />
         <input placeholder="Ville" value={ville} onChange={(e) => setVille(e.target.value)} required />
-        <button type="submit">Ajouter</button>
+        <button type="submit">{editingId ? 'Modifier' : 'Ajouter'}</button>
       </form>
       {message && <p>{message}</p>}
-      <DataTable colonnes={colonnes} lignes={lignes} />
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nom</th>
+            <th>Ville</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {lignes.map((row) => (
+            <tr key={row.id}>
+              <td>{row.id}</td>
+              <td>{row.nom}</td>
+              <td>{row.ville}</td>
+              <td>
+                <button type="button" onClick={() => preparer(row)}>Modifier</button>{' '}
+                <button type="button" onClick={() => supprimer(row.id)}>Supprimer</button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </>
   )
 }

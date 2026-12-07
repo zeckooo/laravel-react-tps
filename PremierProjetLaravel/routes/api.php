@@ -10,3 +10,5 @@ Route::get('/user', function (Request $request) {
 
 Route::get('/fournisseurs', [FournisseurController::class, 'index']);
 Route::post('/fournisseurs', [FournisseurController::class, 'store']);
+Route::put('/fournisseurs/{fournisseur}', [FournisseurController::class, 'update']);
+Route::delete('/fournisseurs/{fournisseur}', [FournisseurController::class, 'destroy']);
