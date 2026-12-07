@@ -3,7 +3,7 @@
 @section('content')
 <h1>Liste des clients</h1>
 <table>
-    <thead><tr><th>ID</th><th>Nom</th><th>Ville</th><th>Email</th></tr></thead>
+    <thead><tr><th>ID</th><th>Nom</th><th>Ville</th><th>Email</th><th>Nombre de commandes</th></tr></thead>
     <tbody>
         @foreach ($clients as $client)
             <tr>
@@ -11,6 +11,7 @@
                 <td>{{ $client->nom }}</td>
                 <td>{{ $client->ville }}</td>
                 <td>{{ $client->email }}</td>
+                <td>{{ $client->commandes_count }}</td>
             </tr>
         @endforeach
     </tbody>

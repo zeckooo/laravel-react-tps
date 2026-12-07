@@ -8,4 +8,9 @@ class Client extends Model
 {
     protected $table = 'clients';
     protected $fillable = ['nom', 'ville', 'email'];
+
+    public function commandes()
+    {
+        return $this->hasMany(Commande::class, 'client_id');
+    }
 }

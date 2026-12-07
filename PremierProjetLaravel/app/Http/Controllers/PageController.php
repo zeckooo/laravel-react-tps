@@ -16,21 +16,25 @@ class PageController extends Controller
 
     public function fournisseurs()
     {
-        return view('fournisseurs', ['fournisseurs' => Fournisseur::all()]);
+        $fournisseurs = Fournisseur::withCount('articles')->get();
+        return view('fournisseurs', compact('fournisseurs'));
     }
 
     public function articles()
     {
-        return view('articles', ['articles' => Article::all()]);
+        $articles = Article::with('fournisseur')->get();
+        return view('articles', compact('articles'));
     }
 
     public function clients()
     {
-        return view('clients', ['clients' => Client::all()]);
+        $clients = Client::withCount('commandes')->get();
+        return view('clients', compact('clients'));
     }
 
     public function commandes()
     {
-        return view('commandes', ['commandes' => Commande::all()]);
+        $commandes = Commande::with('clientAssocie')->get();
+        return view('commandes', compact('commandes'));
     }
 }
