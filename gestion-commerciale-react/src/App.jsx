@@ -1,12 +1,12 @@
 import './App.css'
-import FournisseursApi from './components/FournisseursApi'
+import FournisseursCrud from './components/FournisseursCrud'
 
 function App() {
   return (
     <main>
       <h1>Gestion commerciale — ISMAGI</h1>
-      <h2>Fournisseurs depuis Laravel</h2>
-      <FournisseursApi />
+      <h2>Gestion des fournisseurs</h2>
+      <FournisseursCrud />
     </main>
   )
 }

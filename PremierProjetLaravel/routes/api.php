@@ -9,3 +9,4 @@ Route::get('/user', function (Request $request) {
 })->middleware('auth:sanctum');
 
 Route::get('/fournisseurs', [FournisseurController::class, 'index']);
+Route::post('/fournisseurs', [FournisseurController::class, 'store']);
