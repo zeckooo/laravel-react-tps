@@ -7,9 +7,9 @@
     <tbody>
         @foreach ($fournisseurs as $fournisseur)
             <tr>
-                <td>{{ $fournisseur['id'] }}</td>
-                <td>{{ $fournisseur['nom'] }}</td>
-                <td>{{ $fournisseur['ville'] }}</td>
+                <td>{{ $fournisseur->id }}</td>
+                <td>{{ $fournisseur->nom }}</td>
+                <td>{{ $fournisseur->ville }}</td>
             </tr>
         @endforeach
     </tbody>

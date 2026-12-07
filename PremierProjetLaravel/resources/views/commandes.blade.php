@@ -7,10 +7,10 @@
     <tbody>
         @foreach ($commandes as $commande)
             <tr>
-                <td>{{ $commande['numero'] }}</td>
-                <td>{{ $commande['client'] }}</td>
-                <td>{{ $commande['date'] }}</td>
-                <td>{{ $commande['total'] }}</td>
+                <td>{{ $commande->numero }}</td>
+                <td>{{ $commande->client }}</td>
+                <td>{{ $commande->date }}</td>
+                <td>{{ $commande->total }}</td>
             </tr>
         @endforeach
     </tbody>

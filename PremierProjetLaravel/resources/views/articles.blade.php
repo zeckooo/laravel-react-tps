@@ -7,10 +7,10 @@
     <tbody>
         @foreach ($articles as $article)
             <tr>
-                <td>{{ $article['id'] }}</td>
-                <td>{{ $article['designation'] }}</td>
-                <td>{{ $article['prix'] }}</td>
-                <td>{{ $article['stock'] }}</td>
+                <td>{{ $article->id }}</td>
+                <td>{{ $article->designation }}</td>
+                <td>{{ $article->prix }}</td>
+                <td>{{ $article->stock }}</td>
             </tr>
         @endforeach
     </tbody>

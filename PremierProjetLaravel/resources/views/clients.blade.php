@@ -7,10 +7,10 @@
     <tbody>
         @foreach ($clients as $client)
             <tr>
-                <td>{{ $client['id'] }}</td>
-                <td>{{ $client['nom'] }}</td>
-                <td>{{ $client['ville'] }}</td>
-                <td>{{ $client['email'] }}</td>
+                <td>{{ $client->id }}</td>
+                <td>{{ $client->nom }}</td>
+                <td>{{ $client->ville }}</td>
+                <td>{{ $client->email }}</td>
             </tr>
         @endforeach
     </tbody>
