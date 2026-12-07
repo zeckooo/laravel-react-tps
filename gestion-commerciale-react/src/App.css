@@ -15,3 +15,41 @@ main {
 h1 {
   color: #1e3a8a;
 }
+
+nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+button {
+  padding: 8px 14px;
+  border: 1px solid #1e3a8a;
+  background: #fff;
+  color: #1e3a8a;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+button.active,
+button:hover {
+  background: #1e3a8a;
+  color: #fff;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background: #1e3a8a;
+  color: #fff;
+}
