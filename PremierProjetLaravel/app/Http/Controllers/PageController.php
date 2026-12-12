@@ -14,6 +14,17 @@ class PageController extends Controller
         return view('accueil');
     }
 
+    public function services()
+    {
+        $services = ['Création de sites web', 'Applications Laravel', 'Maintenance informatique'];
+        return view('services', compact('services'));
+    }
+
+    public function contact()
+    {
+        return view('contact');
+    }
+
     public function fournisseurs()
     {
         $fournisseurs = Fournisseur::withCount('articles')->get();

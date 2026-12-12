@@ -2,30 +2,37 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>@yield('title') - Gestion commerciale</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@yield('title', 'Mon site Laravel')</title>
     <style>
-        body { font-family: Arial, sans-serif; margin: 0; background: #f4f6f9; }
-        nav { background: #1e3a8a; padding: 12px 24px; display: flex; gap: 16px; }
-        nav a { color: #fff; text-decoration: none; }
-        nav a.active { font-weight: bold; text-decoration: underline; }
-        main { max-width: 1050px; margin: 24px auto; background: #fff; padding: 24px; border-radius: 8px; }
-        h1 { color: #1e3a8a; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
-        th { background: #1e3a8a; color: #fff; }
+        body { margin: 0; font-family: Arial, sans-serif; background: #f4f7fb; color: #18324a; }
+        header { background: #1e3a5f; color: white; padding: 18px 8%; }
+        nav a { display: inline-block; margin: 5px 10px; color: white; text-decoration: none; }
+        nav a:hover { text-decoration: underline; }
+        main { max-width: 850px; margin: 36px auto; padding: 28px; background: white; border-radius: 12px; }
+        .btn { display: inline-block; padding: 11px 16px; background: #1876a3; color: white; text-decoration: none; border-radius: 6px; }
+        footer { text-align: center; color: #607080; padding: 24px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 16px; background: white; }
+        th, td { border: 1px solid #d7dfe8; padding: 10px; text-align: left; }
+        th { background: #1E3A5F; color: white; }
+        tbody tr:nth-child(even) { background: #f2f6fa; }
+        h1 { color: #1E3A5F; }
     </style>
 </head>
 <body>
-    <nav>
-        <a href="{{ route('accueil') }}" class="{{ request()->routeIs('accueil') ? 'active' : '' }}">Accueil</a>
-        <a href="{{ route('fournisseurs') }}" class="{{ request()->routeIs('fournisseurs') ? 'active' : '' }}">Fournisseurs</a>
-        <a href="{{ route('articles') }}" class="{{ request()->routeIs('articles') ? 'active' : '' }}">Articles</a>
-        <a href="{{ route('clients') }}" class="{{ request()->routeIs('clients') ? 'active' : '' }}">Clients</a>
-        <a href="{{ route('commandes') }}" class="{{ request()->routeIs('commandes') ? 'active' : '' }}">Commandes</a>
-    </nav>
-    <main>
-        @yield('content')
-    </main>
+    <header>
+        <h2>Mon premier site Laravel</h2>
+        <nav>
+            <a href="{{ route('accueil') }}">Accueil</a>
+            <a href="{{ route('services') }}">Services</a>
+            <a href="{{ route('contact') }}">Contact</a>
+            <a href="{{ route('fournisseurs') }}">Fournisseurs</a>
+            <a href="{{ route('articles') }}">Articles</a>
+            <a href="{{ route('clients') }}">Clients</a>
+            <a href="{{ route('commandes') }}">Commandes</a>
+        </nav>
+    </header>
+    <main>@yield('content')</main>
+    <footer>TP02 Laravel — Site pédagogique</footer>
 </body>
 </html>

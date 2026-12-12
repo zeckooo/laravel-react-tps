@@ -8,14 +8,15 @@ d'abord en **Laravel + Blade + MySQL**, puis avec un front **React (Vite)** qui 
 | [`PremierProjetLaravel/`](PremierProjetLaravel) | Projet Laravel 12 : pages Blade, modèles Eloquent, migrations, API REST |
 | [`gestion-commerciale-react/`](gestion-commerciale-react) | Projet React (Vite) : interface CRUD des quatre modules |
 
-Chaque TP correspond à **un commit** (`git log --oneline`) : on peut voir l'état du projet à la fin de n'importe quel TP avec `git checkout <commit>`.
+L'historique suit la progression des TPs (`git log --oneline`) : on peut revenir à une étape avec `git checkout <commit>`.
 
 ## Avancement par TP
 
 | TP | Sujet | Résultat |
 |---|---|---|
-| 01 | Installation de Laravel | Projet `PremierProjetLaravel` créé |
-| 02–03 | Routes, contrôleur, layout Blade | Menu + 4 pages (`/fournisseurs`, `/articles`, `/clients`, `/commandes`) avec tableaux PHP statiques |
+| 01 | Installation de Laravel, premières pages | Projet `PremierProjetLaravel`, pages `/` et `/contact` |
+| 02 | Layout Blade et contrôleur | Menu et pied de page communs, `PageController`, pages Accueil / Services / Contact |
+| 03 | Mini-projet gestion commerciale | 4 pages (`/fournisseurs`, `/articles`, `/clients`, `/commandes`) avec tableaux PHP statiques |
 | 04 | Migrations + ORM Eloquent | Base `gestion_commerciale`, 4 tables, pages lues depuis MySQL |
 | 05 | Relations Eloquent | `fournisseur_id` / `client_id` (clés étrangères), `hasMany` / `belongsTo`, `with()` / `withCount()` |
 | 06 | Projet React (Vite) | Première page React |
@@ -27,8 +28,7 @@ Chaque TP correspond à **un commit** (`git log --oneline`) : on peut voir l'ét
 | 12 | Projet final | CRUD complet des 4 modules via `apiResource` + composant générique `CrudResource` |
 | 13 | Partage sur le réseau local | Vite lancé avec `--host 0.0.0.0` (voir plus bas) |
 
-> Les énoncés PDF des TP01 à TP03 étaient vides : leur contenu a été reconstitué à partir de ce qu'attendent le TP04
-> (« conserver les quatre pages du mini-projet… remplacer les tableaux PHP statiques ») et des données de référence.
+> Les pages des TP01 à TP03 ont été alignées sur les énoncés dans un commit ultérieur (`git log --oneline`).
 
 ### Choix d'adaptation (TP12)
 
