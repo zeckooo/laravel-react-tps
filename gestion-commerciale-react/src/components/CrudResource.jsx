@@ -15,10 +15,21 @@ function CrudResource({ endpoint, champs }) {
   const [editingId, setEditingId] = useState(null)
   const [message, setMessage] = useState('')
 
+  // Renvoie la réponse si tout va bien, sinon affiche le message et renvoie null.
+  async function appel(url, options) {
+    try {
+      const res = await fetch(url, { headers, ...options })
+      if (res.ok) return res
+      setMessage(await lireErreur(res))
+    } catch {
+      setMessage('Serveur injoignable')
+    }
+    return null
+  }
+
   async function charger() {
-    const res = await fetch(endpoint, { headers })
-    if (res.ok) setLignes(await res.json())
-    else setMessage(`Erreur de chargement (${res.status})`)
+    const res = await appel(endpoint)
+    if (res) setLignes(await res.json())
   }
 
   useEffect(() => {
@@ -37,15 +48,11 @@ function CrudResource({ endpoint, champs }) {
 
   async function enregistrer(e) {
     e.preventDefault()
-    const res = await fetch(editingId ? `${endpoint}/${editingId}` : endpoint, {
+    const res = await appel(editingId ? `${endpoint}/${editingId}` : endpoint, {
       method: editingId ? 'PUT' : 'POST',
-      headers,
       body: JSON.stringify(valeurs),
     })
-    if (!res.ok) {
-      setMessage(await lireErreur(res))
-      return
-    }
+    if (!res) return
     annuler()
     await charger()
     setMessage('Enregistrement réussi')
@@ -53,11 +60,7 @@ function CrudResource({ endpoint, champs }) {
 
   async function supprimer(id) {
     if (!window.confirm('Confirmer la suppression ?')) return
-    const res = await fetch(`${endpoint}/${id}`, { method: 'DELETE', headers })
-    if (!res.ok) {
-      setMessage(await lireErreur(res))
-      return
-    }
+    if (!(await appel(`${endpoint}/${id}`, { method: 'DELETE' }))) return
     await charger()
     setMessage('Enregistrement supprimé')
   }
